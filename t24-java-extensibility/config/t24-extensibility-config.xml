@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- T24 Java Extensibility Configuration for InfoBasic Routine Calls -->
+<extensibility-config>
+    
+    <!-- Service Definition for InfoBasic Routine Calls -->
+    <service>
+        <name>InfoBasicService</name>
+        <class>com.t24.extensibility.InfoBasicService</class>
+        <description>Service to call InfoBasic routines from Java extensibility in T24 R21</description>
+        
+        <!-- Configuration parameters -->
+        <properties>
+            <property>
+                <name>maxExecutionTime</name>
+                <value>30000</value> <!-- 30 seconds -->
+                <description>Maximum execution time for InfoBasic routine calls</description>
+            </property>
+            <property>
+                <name>connectionTimeout</name>
+                <value>10000</value> <!-- 10 seconds -->
+                <description>Connection timeout for T24 API calls</description>
+            </property>
+        </properties>
+    </service>
+    
+    <!-- Example of how to call this service from a transaction -->
+    <transaction-extension>
+        <transaction-id>CUSTOM.TRAN.INFOBASIC.CALL</transaction-id>
+        <service-ref>InfoBasicService</service-ref>
+        <method>execute</method>
+        <description>Transaction extension to call InfoBasic routines</description>
+    </transaction-extension>
+    
+    <!-- Record-level extension example -->
+    <record-extension>
+        <record-type>CUSTOMER</record-type>
+        <service-ref>InfoBasicService</service-ref>
+        <method>callForRecord</method>
+        <description>Call InfoBasic routine during CUSTOMER record processing</description>
+        <events>
+            <event>CREATE</event>
+            <event>UPDATE</event>
+            <event>READ</event>
+        </events>
+    </record-extension>
+    
+</extensibility-config>
